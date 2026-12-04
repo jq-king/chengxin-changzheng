@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重走我们的新时代诚信长征路 · 诚信长征电子地图</title>
+<meta name="description" content="国际经济贸易学院2024级“重走我们的新时代诚信长征路”主题班会——16个班级、16个校园地标、16个长征节点，一条诚信长征路。">
+<style>
+/* ============ 设计基调：长征路线图 ============ */
+:root{
+  --paper:#F6F1E5;
+  --panel:#FBF8EF;
+  --ink:#26221B;
+  --body:#3A352B;
+  --red:#A41E1E;
+  --red-deep:#7C1414;
+  --gold:#C0912F;
+  --muted:#7A7264;
+  --line:#E3DAC6;
+  --serif:"SimSun","宋体","Noto Serif SC",serif;
+  --kai:"KaiTi","STKaiti","楷体","Kaiti SC",serif;
+  --ui:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--body);
+  font-family:var(--serif);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cg fill='none' stroke='%23A41E1E' stroke-opacity='0.055' stroke-width='1'%3E%3Ccircle cx='140' cy='150' r='52'/%3E%3Ccircle cx='140' cy='150' r='88'/%3E%3Ccircle cx='140' cy='150' r='124'/%3E%3Ccircle cx='440' cy='420' r='60'/%3E%3Ccircle cx='440' cy='420' r='100'/%3E%3Ccircle cx='440' cy='420' r='150'/%3E%3Ccircle cx='30' cy='470' r='40'/%3E%3Ccircle cx='30' cy='470' r='76'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:560px 560px;
+}
+.page{position:relative;z-index:1}
+
+/* ============ 头部 ============ */
+.hero{text-align:center;padding:72px 20px 44px}
+.eyebrow{
+  font-family:var(--ui);font-size:13px;letter-spacing:.32em;
+  color:var(--muted);text-indent:.32em;
+}
+.hero h1{
+  font-family:var(--kai);font-weight:normal;
+  font-size:clamp(34px,5.6vw,56px);color:var(--ink);
+  letter-spacing:.06em;margin:18px auto 6px;line-height:1.35;
+}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;background:var(--red);border-radius:7px;
+  box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 4px var(--red);
+  transform:rotate(-3deg);margin-left:10px;vertical-align:middle;
+}
+.seal span{
+  font-family:var(--kai);font-size:21px;color:var(--paper);
+  writing-mode:vertical-rl;letter-spacing:6px;padding:6px 0;
+}
+.stats{
+  font-family:var(--ui);font-size:13.5px;color:var(--muted);
+  letter-spacing:.14em;margin-top:20px;
+}
+.stats b{color:var(--red);font-weight:bold;font-size:15px;padding:0 2px}
+.intro{
+  max-width:660px;margin:26px auto 0;font-size:15px;color:var(--body);
+  text-align:justify;line-height:2;
+}
+
+/* ============ 地图区 ============ */
+.map-section{padding:28px 20px 60px}
+.sec-head{
+  max-width:1040px;margin:0 auto 22px;display:flex;flex-wrap:wrap;
+  align-items:baseline;justify-content:space-between;gap:10px;
+}
+.sec-head h2{
+  font-family:var(--kai);font-weight:normal;font-size:26px;color:var(--ink);
+  letter-spacing:.08em;
+}
+.sec-head h2::before{
+  content:"";display:inline-block;width:14px;height:14px;
+  background:var(--red);margin-right:10px;
+  clip-path:polygon(50% 0,61% 36%,100% 38%,68% 60%,80% 100%,50% 76%,20% 100%,32% 60%,0 38%,39% 36%);
+}
+.legend{font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.legend .sw{display:inline-block;width:26px;height:0;border-top:4px solid var(--red);vertical-align:middle;margin-right:5px}
+.legend .sw.dashed{border-top:4px dashed #D8B8AE}
+.map-layout{
+  max-width:1040px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1fr) 372px;gap:36px;align-items:start;
+}
+.map-wrap{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px;box-shadow:0 2px 14px rgba(38,34,27,.06);position:relative;
+}
+.map-wrap svg{width:100%;height:auto;display:block}
+.map-base{
+  filter:sepia(.16) saturate(.9) contrast(.98);
+}
+.map-note{
+  font-family:var(--ui);font-size:12px;color:var(--muted);
+  text-align:center;margin-top:10px;letter-spacing:.04em;line-height:1.9;
+}
+.map-credit{
+  position:absolute;right:22px;bottom:20px;
+  font-family:var(--ui);font-size:10.5px;color:rgba(58,53,43,.55);
+  background:rgba(251,248,239,.8);padding:2px 8px;border-radius:4px;
+}
+/* 路线 */
+.road{fill:none;stroke:#E8DCC3;stroke-width:9;stroke-linecap:round;
+  stroke-dasharray:4000;stroke-dashoffset:4000;
+  animation:drawRoad 2.2s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes drawRoad{to{stroke-dashoffset:0}}
+.casing{fill:none;stroke:#FBF8EF;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.seg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.seg-done{stroke:var(--red);stroke-width:5;transition:stroke .4s}
+.seg-todo{stroke:var(--red);stroke-width:4.5;stroke-dasharray:2 11;opacity:.75;transition:stroke .4s}
+/* 站点 */
+.st{cursor:pointer;outline:none}
+.st circle.dot{fill:var(--panel);stroke:var(--red);stroke-width:2.4;transition:all .3s}
+.st .num{font-family:var(--ui);font-size:15px;font-weight:bold;fill:var(--red);
+  pointer-events:none;transition:fill .3s}
+.st.sel circle.dot{fill:var(--red);filter:drop-shadow(0 2px 6px rgba(164,30,30,.45))}
+.st.sel .num{fill:var(--panel)}
+.st:focus-visible circle.dot{stroke-width:4;stroke:var(--red-deep)}
+.st .lm,.st .cls{paint-order:stroke;stroke:#FBF8EF;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.st .lm{font-family:var(--ui);font-weight:bold;font-size:15.5px;fill:var(--ink)}
+.st .cls{font-family:var(--ui);font-size:12.5px;fill:#8A8272}
+.st circle.hit{fill:transparent}
+.pill{font-family:var(--ui);font-size:13px;fill:var(--paper)}
+.pill-rect{fill:var(--red)}
+.pill-end .pill-rect{fill:var(--red-deep)}
+.flag-pole{stroke:var(--ink);stroke-width:2.5}
+.flag-cloth{fill:var(--red)}
+.flag-star{fill:var(--gold)}
+.compass text{font-family:var(--ui);font-size:13px;fill:var(--muted)}
+
+/* ============ 详情面板 ============ */
+.panel{
+  position:sticky;top:24px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:30px 28px 26px;
+  box-shadow:0 2px 14px rgba(38,34,27,.06);
+}
+.panel .eyebrow{
+  font-size:12px;letter-spacing:.26em;text-indent:.26em;color:var(--gold);
+}
+.panel h3{
+  font-family:var(--kai);font-weight:normal;font-size:31px;color:var(--ink);
+  margin:8px 0 10px;letter-spacing:.08em;line-height:1.3;
+}
+.panel .meta{
+  font-family:var(--ui);font-size:13.5px;color:var(--muted);letter-spacing:.05em;
+}
+.panel .meta b{color:var(--ink)}
+.panel .brief{
+  font-size:15px;line-height:1.95;text-align:justify;color:var(--body);
+  border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;
+}
+.banner{
+  margin:18px 0 6px;padding:15px 18px 13px;background:var(--red);border-radius:6px;
+  text-align:center;color:var(--paper);
+  font-family:var(--kai);font-size:21px;letter-spacing:.14em;line-height:1.9;
+  text-wrap:balance;
+  box-shadow:0 3px 12px rgba(164,30,30,.28);
+}
+.banner small{
+  display:block;font-family:var(--ui);font-size:11px;letter-spacing:.3em;
+  opacity:.75;margin-top:4px;
+}
+.banner.placeholder{
+  background:transparent;border:1.5px dashed #C9BFA9;color:var(--muted);
+  font-family:var(--ui);font-size:13.5px;letter-spacing:.1em;box-shadow:none;
+}
+.video-box{margin-top:16px}
+.video-box video{width:100%;border-radius:8px;background:#1a1613;display:block}
+.video-box .no-video{
+  font-family:var(--ui);font-size:12.5px;color:var(--muted);text-align:center;
+  padding:10px 0 2px;
+}
+.panel-nav{display:flex;align-items:center;gap:12px;margin-top:22px}
+.panel-nav button{
+  flex:1;font-family:var(--ui);font-size:14px;letter-spacing:.14em;
+  padding:10px 0 9px;background:transparent;color:var(--red);
+  border:1.5px solid var(--red);border-radius:8px;cursor:pointer;transition:all .2s;
+}
+.panel-nav button:hover:not(:disabled){background:var(--red);color:var(--paper)}
+.panel-nav button:disabled{opacity:.3;cursor:default}
+.panel-nav button:focus-visible{outline:2px solid var(--red-deep);outline-offset:2px}
+.panel-nav .count{
+  font-family:var(--ui);font-size:13px;color:var(--muted);white-space:nowrap;
+  letter-spacing:.1em;
+}
+
+/* ============ 各班风采（视频合集） ============ */
+.video-section{padding:20px 20px 52px}
+.vgrid{
+  max-width:1040px;margin:0 auto;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;
+}
+.vcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:22px 22px 20px;box-shadow:0 2px 12px rgba(38,34,27,.05);
+  content-visibility:auto;contain-intrinsic-size:auto 460px;/* 屏幕外的卡片跳过渲染，滚动更流畅 */
+}
+.v-eyebrow{
+  font-family:var(--ui);font-size:12px;color:var(--gold);letter-spacing:.22em;
+}
+.vcard h4{
+  font-family:var(--kai);font-weight:normal;font-size:20px;color:var(--ink);
+  margin:6px 0 4px;letter-spacing:.05em;
+}
+.v-meta{font-family:var(--ui);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.v-slogan{
+  font-family:var(--kai);font-size:16px;color:var(--red);
+  margin:10px 0 14px;line-height:1.9;text-wrap:balance;
+}
+.vcard video{
+  width:100%;border-radius:8px;background:#1a1613;display:block;
+  aspect-ratio:4/3;object-fit:contain;
+}
+
+/* ============ 页脚 ============ */
+footer{
+  margin-top:40px;border-top:1px solid var(--line);padding:46px 20px 60px;
+  text-align:center;position:relative;z-index:1;
+}
+footer .seal{margin:0 auto 14px;transform:rotate(-3deg)}
+footer .motto{
+  font-family:var(--kai);font-size:25px;color:var(--red);letter-spacing:.3em;
+  text-indent:.3em;
+}
+footer .credit{
+  font-family:var(--ui);font-size:12px;color:var(--muted);
+  margin-top:12px;letter-spacing:.08em;line-height:2;
+}
+
+/* ============ 响应式与动效偏好 ============ */
+@media (max-width:920px){
+  .map-layout{grid-template-columns:1fr;gap:24px}
+  .panel{position:static;box-shadow:none}
+  .vgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .st .lm{font-size:12.5px}
+  .st .cls{font-size:10.5px}
+  .hero{padding-top:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .road{animation:none;stroke-dasharray:none}
+  .seg,.st circle.dot{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ======== 头部 ======== -->
+  <header class="hero">
+    <p class="eyebrow">国际经济贸易学院2024级 · 2026年秋季学期主题班会</p>
+    <h1>重走我们的新时代诚信长征路<span class="seal" aria-hidden="true"><span>诚信</span></span></h1>
+    <p class="stats"><b>16</b>个班级 · <b>16</b>个校园地标 · <b>16</b>个长征节点 · <b>1</b>条诚信长征路</p>
+    <p class="intro">
+      2026年适逢红军长征胜利90周年，也是学校“十五五”开局与建校75周年的交汇点。
+      国际经济贸易学院2024级把诚信品格的养成比作一场新时代的长征：16个班级认领校园16个地标点位，
+      一一对应长征途中16个关键历史节点，各班围绕点位开展主题班会、创作班级诚信标语、录制齐诵视频，
+      共同绘就这张“诚信长征电子地图”。长征的胜利，靠的是信仰、纪律与信任——
+      诚信，正是长征精神在新时代青年身上最朴素的落点。
+    </p>
+  </header>
+
+  <!-- ======== 路线图（贸大地图为底） ======== -->
+  <section class="map-section" aria-label="诚信长征路线图">
+    <div class="sec-head">
+      <h2>一条穿过惠园的长征路</h2>
+      <div class="legend" aria-hidden="true">
+        <span><span class="sw"></span>已走过</span>
+        <span><span class="sw dashed"></span>未走过</span>
+        <span><span class="sw" style="border-color:var(--gold)"></span>终点 · 诚信楼</span>
+      </div>
+    </div>
+    <div class="map-layout">
+      <div>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 1536 1792" role="img" aria-label="对外经济贸易大学校园地图，诚信长征路十六站路线图"></svg>
+          <span class="map-credit">底图 © 高德地图</span>
+        </div>
+        <p class="map-note">以贸大校园地图为底，16个点位均为各班主题班会的打卡地标，路线按站序串联、迂回行进——正如长征之路的辗转曲折。点击站点查看班级详情。</p>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ======== 各班风采 · 齐诵视频 ======== -->
+  <section class="video-section" aria-label="各班齐诵视频合集">
+    <div class="sec-head">
+      <h2>各班风采 · 齐诵视频</h2>
+      <div class="legend" aria-hidden="true">各班在点位的集体齐诵，是16站长征路上最响亮的声音</div>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- ======== 页脚 ======== -->
+  <footer>
+    <span class="seal" aria-hidden="true"><span>诚信</span></span>
+    <p class="motto">诚以立身 · 信以致远</p>
+    <p class="credit">
+      国际经济贸易学院2024级<br>
+      2026年秋季学期“重走我们的新时代诚信长征路”主题班会<br>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+/* ============ 站点数据 ============ */
+const STATIONS = [
+  {id:1, cls:"经济2401班", place:"红天体育馆", node:"瑞金出发",
+   brief:"1934年10月，中央红军8.6万余人从江西瑞金等地集结出发，踏上战略转移的伟大征程。出发前夜，于都河畔百姓连夜架桥相送，从此迈出万里长征第一步。",
+   slogan:"起点守一诺 万里不偏移", video:"videos/01.mp4"},
+  {id:2, cls:"经济2402班", place:"体育场", node:"血战湘江",
+   brief:"1934年11月底，红军将士浴血奋战，突破国民党军第四道封锁线，部队从出发时的8.6万余人锐减至3万余人。湘江一役，以巨大牺牲保存了革命火种。",
+   slogan:"浴血湘江守忠诺 笃诚治学践担当", video:"videos/02.mp4"},
+  {id:3, cls:"经济2403班", place:"博学楼", node:"遵义会议",
+   brief:"1935年1月，会议确立了毛泽东同志在党中央和红军的领导地位，在最危急的关头挽救了党、挽救了红军、挽救了中国革命，是党的历史上一个生死攸关的转折点。",
+   slogan:"赓续长征薪火 笃守诚信初心", video:"videos/03.mp4"},
+  {id:4, cls:"经济2404班", place:"惠中大道", node:"四渡赤水",
+   brief:"1935年1月至3月，红军在赤水河畔灵活机动、迂回穿插，四渡赤水，跳出了数十万敌军的包围圈，是我军战史上以少胜多、变被动为主动的光辉范例。",
+   slogan:"四渡赤水凭机动破局 诚信治学以笃实立身", video:"videos/04.mp4"},
+  {id:5, cls:"经济2405班", place:"知行楼", node:"巧渡金沙江",
+   brief:"1935年5月，红军抢占皎平渡口，靠7只小船日夜抢渡，胜利渡过金沙江，摆脱了数十万敌军的围追堵截，牢牢掌握了战略主动权。",
+   slogan:"知行合一渡天险 诚信为舟立根本", video:"videos/05.mp4"},
+  {id:6, cls:"经金2401班", place:"图书馆", node:"彝海结盟",
+   brief:"1935年5月，刘伯承与彝族首领小叶丹在彝海边歃血为盟，红军顺利通过彝区。以诚相待、言出必行，写下民族团结的千古佳话。",
+   slogan:"彝海结盟传信义 求知修身守初心", video:"videos/06.mp4"},
+  {id:7, cls:"经金2402班", place:"轮滑场", node:"强渡大渡河",
+   brief:"1935年5月，17名勇士组成突击队，冒着枪林弹雨强渡大渡河，为部队打开北上通道。天险横流，挡不住一往无前的决心。",
+   slogan:"强渡天险凭信念 诚信立身勇向前", video:"videos/07.mp4"},
+  {id:8, cls:"经金2403班", place:"眼镜湖·甲子亭", node:"飞夺泸定桥",
+   brief:"1935年5月29日，22名突击队员冒着密集火力，攀着13根铁索冲向对岸，一举夺取泸定桥，创造了战争史上的奇迹。",
+   slogan:"泸定桥边怀勇毅 甲子亭里守诚心", video:"videos/08.mp4"},
+  {id:9, cls:"经金2404班", place:"求索楼", node:"翻越雪山",
+   brief:"1935年6月，红军翻越终年积雪、空气稀薄的夹金山等大雪山，以顽强意志战胜严寒缺氧，许多战士把生命永远留在了雪山上。",
+   slogan:"长征铸初心 诚信伴我行", video:"videos/09.mp4"},
+  {id:10, cls:"经金2405班", place:"书香广场", node:"懋功会师",
+   brief:"1935年6月，中央红军与红四方面军在四川懋功（今小金县）胜利会师，两大主力红军首次会合，长征队伍的力量更加壮大。",
+   slogan:"一步一印长征路 一言一行诚信人", video:"videos/10.mp4"},
+  {id:11, cls:"经法2401班", place:"科研楼", node:"过草地",
+   brief:"1935年8月，红军穿越川西北茫茫草地，沼泽泥潭遍布、粮食极度匮乏。将士们靠着坚定信念，一步步走出了这片死亡之地。",
+   slogan:"过草地不忘初心 做学术恪守诚信", video:"videos/11.mp4"},
+  {id:12, cls:"金供2401班", place:"求真楼", node:"激战腊子口",
+   brief:"1935年9月，红军以正面强攻与攀登绝壁迂回相结合，突破了“一夫当关、万夫莫开”的天险腊子口，打开了北上通道。",
+   slogan:"勇闯腊子口 求真守诚信", video:"videos/12.mp4"},
+  {id:13, cls:"物流2401班", place:"行政楼", node:"吴起镇落脚",
+   brief:"1935年10月，中央红军胜利到达陕北吴起镇，历时一年、纵横十余省、行程二万五千里的中央红军长征胜利结束，红军从此有了落脚点。",
+   slogan:"长征万里今日落定 诚信一生从此立身", video:"videos/13.mp4"},
+  {id:14, cls:"国商2401班", place:"宁远楼", node:"直罗镇大捷",
+   brief:"1935年11月，红军在直罗镇全歼敌军一个师又一个团，为党中央把全国革命大本营放在西北举行了奠基礼。",
+   slogan:"赓续长征魂 笃行诚信志", video:"videos/14.mp4"},
+  {id:15, cls:"电商2401班", place:"虹远小广场", node:"将台堡会师",
+   brief:"1936年10月，红一、红二方面军在宁夏将台堡胜利会师，与甘肃会宁会师一起，宣告了红军长征的胜利结束。",
+   slogan:"会师将台不负约 践诺虹远见初心", video:"videos/15.mp4"},
+  {id:16, cls:"双培2401班", place:"诚信楼", node:"会宁大会师",
+   brief:"1936年10月，红一、红二、红四方面军在甘肃会宁地区胜利大会师，历时两年的伟大长征画上句号。长征的胜利，靠的是信仰、纪律与信任。",
+   slogan:"会师铸同心 诚信伴远行", video:"videos/16.mp4"},
+];
+
+/* 站点在底图上的坐标（底图 1536x1792，由高德地图瓦片拼接）
+   调整点位：直接改这里的 x/y 即可，坐标原点在地图左上角 */
+const P = [
+  {x:550,y:192},  // 01 红天体育馆（瑞金出发）
+  {x:876,y:468},  // 02 体育场（血战湘江）
+  {x:371,y:448},  // 03 博学楼（遵义会议）
+  {x:658,y:696},  // 04 惠中大道（四渡赤水）
+  {x:269,y:676},  // 05 知行楼（巧渡金沙江）
+  {x:538,y:1298}, // 06 图书馆（彝海结盟）
+  {x:264,y:1208}, // 07 轮滑场（强渡大渡河）
+  {x:1114,y:742}, // 08 眼镜湖·甲子亭（飞夺泸定桥）
+  {x:794,y:1178}, // 09 求索楼（翻越雪山）
+  {x:707,y:1354}, // 10 书香广场（懋功会师）
+  {x:640,y:1152}, // 11 科研楼（过草地）
+  {x:607,y:957},  // 12 求真楼（激战腊子口）
+  {x:998,y:973},  // 13 行政楼（吴起镇落脚）
+  {x:1203,y:1331},// 14 宁远楼（直罗镇大捷）
+  {x:1216,y:640}, // 15 虹远小广场（将台堡会师）
+  {x:1101,y:986}, // 16 诚信楼（会宁大会师 · 终点）
+];
+/* 标签方位：r=右 l=左 t=上 */
+const LABEL_SIDE = ["r","l","r","r","l","l","l","l","r","r","l","l","t","r","r","r"];
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const panel = document.getElementById("panel");
+const vgrid = document.getElementById("vgrid");
+let current = 1;
+
+/* 视频性能优化：不预载，滚到眼前才加载并自动循环播放（静音——浏览器限制带声自动播放），滚走即暂停 */
+const videoObserver = ("IntersectionObserver" in window)
+  ? new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        const v = en.target;
+        if (en.isIntersecting){
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, {threshold: 0.1, rootMargin: "160px 0px"})
+  : null;
+function observeVideo(v){
+  if (v && videoObserver) videoObserver.observe(v);
+}
+
+/* ============ 工具 ============ */
+function el(name, attrs, parent){
+  const e = document.createElementNS(SVG_NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function starPoints(cx, cy, rOuter, rInner, rot){
+  const pts = [];
+  for (let i = 0; i < 10; i++){
+    const r = i % 2 === 0 ? rOuter : rInner;
+    const a = (i * Math.PI / 5) + rot;
+    pts.push(`${(cx + r * Math.sin(a)).toFixed(1)},${(cy - r * Math.cos(a)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+/* Catmull-Rom 转三次贝塞尔 */
+function segD(i){
+  const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+  const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+  const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+  return `M ${p1.x} ${p1.y} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+}
+
+/* ============ 构建路线图 ============ */
+function buildMap(){
+  /* 底图 */
+  el("image", {href:"campus-map.jpg", x:0, y:0, width:1536, height:1792, class:"map-base"}, svg);
+
+  /* 底路（绘制动画） */
+  let full = "";
+  for (let i = 0; i < 15; i++) full += segD(i) + " ";
+  el("path", {d: full, class: "road"}, svg);
+
+  /* 路段：白色衬底 + 已走/未走 */
+  for (let i = 0; i < 15; i++){
+    el("path", {d: segD(i), class: "casing"}, svg);
+    el("path", {d: segD(i), class: "seg seg-todo", "data-seg": i}, svg);
+  }
+
+  /* 指南针 */
+  const comp = el("g", {class: "compass"}, svg);
+  el("circle", {cx:70, cy:86, r:26, fill:"rgba(251,248,239,.85)", stroke:"var(--line)", "stroke-width":1.5}, comp);
+  el("polygon", {points:"70,68 62,92 78,92", fill:"var(--red)"}, comp);
+  el("polygon", {points:"70,90 66,100 74,100", fill:"var(--line)"}, comp);
+  el("text", {x:70, y:130, "text-anchor":"middle"}, comp).textContent = "北";
+
+  /* 站点 */
+  STATIONS.forEach((s, idx) => {
+    const pt = P[idx];
+    const side = LABEL_SIDE[idx];
+    const g = el("g", {
+      class: "st",
+      "data-id": s.id, tabindex: "0", role: "button",
+      "aria-label": `第${s.id}站 ${s.cls} ${s.place} ${s.node}`,
+    }, svg);
+
+    el("circle", {class:"hit", cx:pt.x, cy:pt.y, r:26}, g);
+    el("circle", {class:"dot", cx:pt.x, cy:pt.y, r:17}, g);
+    const num = el("text", {class:"num", x:pt.x, y:pt.y + 5.5, "text-anchor":"middle"}, g);
+    num.textContent = s.id;
+
+    /* 标签 */
+    let lx, anchor, ly1, ly2;
+    if (side === "t"){
+      lx = pt.x; anchor = "middle"; ly1 = pt.y - 34; ly2 = pt.y - 20;
+    } else if (side === "l"){
+      lx = pt.x - 30; anchor = "end"; ly1 = pt.y - 13; ly2 = pt.y + 6;
+    } else {
+      lx = pt.x + 30; anchor = "start"; ly1 = pt.y - 13; ly2 = pt.y + 6;
+    }
+    const lm = el("text", {class:"lm", x:lx, y:ly1, "text-anchor":anchor}, g);
+    lm.textContent = s.place;
+    const cls = el("text", {class:"cls", x:lx, y:ly2, "text-anchor":anchor}, g);
+    cls.textContent = s.cls;
+
+    /* 起点 / 终点 */
+    if (s.id === 1){
+      el("rect", {class:"pill-rect", x:497, y:126, width:106, height:27, rx:13.5}, g);
+      const t = el("text", {class:"pill", x:550, y:144, "text-anchor":"middle"}, g);
+      t.textContent = "起点";
+    }
+    if (s.id === 16){
+      el("line", {class:"flag-pole", x1:1101, y1:918, x2:1101, y2:964}, g);
+      el("polygon", {class:"flag-cloth", points:"1101,918 1101,948 1141,933"}, g);
+      el("polygon", {class:"flag-star", points:starPoints(1113, 933, 6, 2.6, 0)}, g);
+      el("rect", {class:"pill-rect", x:1051, y:1020, width:100, height:28, rx:14}, g);
+      const t = el("text", {class:"pill", x:1101, y:1039, "text-anchor":"middle"}, g);
+      t.textContent = "终点 · 诚信楼";
+    }
+  });
+}
+
+/* 标语排版：超过12个字时，在空格处断成上下两行，居中对齐 */
+function formatSlogan(s){
+  if (s.length > 12){
+    if (s.includes(" ")){
+      return s.replace(" ", "<br>");
+    }
+    const mid = Math.ceil(s.length / 2);
+    return s.slice(0, mid) + "<br>" + s.slice(mid);
+  }
+  return s;
+}
+
+/* ============ 详情面板 ============ */
+function renderPanel(){
+  const oldVideo = panel.querySelector("video");
+  if (oldVideo) oldVideo.pause();
+  const s = STATIONS[current - 1];
+  const pad = String(s.id).padStart(2, "0");
+  let banner;
+  if (s.slogan){
+    banner = `<div class="banner">${formatSlogan(s.slogan)}<small>班级原创诚信标语</small></div>`;
+  } else {
+    banner = `<div class="banner placeholder">班级诚信标语整理中，敬请期待</div>`;
+  }
+  let videoBox;
+  if (s.video){
+    videoBox = `<div class="video-box"><video controls preload="none" muted loop playsinline src="${s.video}"></video></div>`;
+  } else {
+    videoBox = `<div class="video-box"><p class="no-video">齐诵视频整理中</p></div>`;
+  }
+  panel.innerHTML = `
+    <p class="eyebrow">第 ${pad} 站 · 长征节点</p>
+    <h3>${s.node}</h3>
+    <p class="meta">班级：<b>${s.cls}</b>　校园点位：<b>${s.place}</b></p>
+    <p class="brief">${s.brief}</p>
+    ${banner}
+    ${videoBox}
+    <div class="panel-nav">
+      <button type="button" id="prevBtn" ${current === 1 ? "disabled" : ""}>← 上一站</button>
+      <span class="count">${s.id} / 16</span>
+      <button type="button" id="nextBtn" ${current === 16 ? "disabled" : ""}>下一站 →</button>
+    </div>`;
+  document.getElementById("prevBtn").addEventListener("click", () => select(current - 1));
+  document.getElementById("nextBtn").addEventListener("click", () => select(current + 1));
+  observeVideo(panel.querySelector("video"));
+}
+
+/* ============ 选中状态 ============ */
+function select(id, scroll){
+  if (id < 1 || id > 16) return;
+  current = id;
+  document.querySelectorAll(".st").forEach(g => {
+    g.classList.toggle("sel", +g.dataset.id === id);
+  });
+  document.querySelectorAll(".seg").forEach(p => {
+    const segIdx = +p.dataset.seg;
+    p.setAttribute("class", "seg " + (segIdx < id - 1 ? "seg-done" : "seg-todo"));
+  });
+  renderPanel();
+  try { history.replaceState(null, "", "#s" + String(id).padStart(2, "0")); } catch (e) {}
+  if (scroll && window.matchMedia("(max-width: 920px)").matches){
+    panel.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+}
+
+/* ============ 各班风采（视频合集） ============ */
+function buildVideos(){
+  STATIONS.forEach(s => {
+    if (!s.video) return;
+    const card = document.createElement("article");
+    card.className = "vcard";
+    const slogan = s.slogan
+      ? `<p class="v-slogan">“${formatSlogan(s.slogan)}”</p>`
+      : "";
+    card.innerHTML = `
+      <p class="v-eyebrow">第 ${String(s.id).padStart(2, "0")} 站 · ${s.node}</p>
+      <h4>${s.cls}</h4>
+      <p class="v-meta">${s.place} · 班级齐诵</p>
+      ${slogan}
+      <video controls preload="none" muted loop playsinline src="${s.video}"></video>`;
+    vgrid.appendChild(card);
+    observeVideo(card.querySelector("video"));
+  });
+}
+
+/* ============ 事件与初始化 ============ */
+svg.addEventListener("click", e => {
+  const g = e.target.closest(".st");
+  if (g) select(+g.dataset.id, true);
+});
+svg.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("st")){
+    e.preventDefault();
+    select(+e.target.dataset.id, true);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") select(current + 1, true);
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") select(current - 1, true);
+});
+
+buildMap();
+buildVideos();
+const m = location.hash.match(/^#s(\d{2})$/);
+const init = m ? Math.min(16, Math.max(1, parseInt(m[1], 10))) : 1;
+select(init, false);
+</script>
+</body>
+</html>
